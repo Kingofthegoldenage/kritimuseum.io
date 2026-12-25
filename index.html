@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Indian art history library</title>
+<meta name="description" content="A walkable 3D museum and library of Indian art history, with 101 artworks, poems and stories in 14 halls.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="3D museum. Use the arrow keys to walk, or the Previous and Next buttons to tour the artworks."></canvas>
+
+<header>
+  <h1 id="title">Indian art history library</h1>
+  <label id="lang-box" title="Language"><span aria-hidden="true">अ A</span><select id="lang" aria-label="Language"></select></label>
+  <nav aria-label="Views">
+    <button id="to-over" aria-pressed="false">Overview</button>
+    <button id="to-walk" aria-pressed="true">Walk</button>
+    <button id="to-library" aria-pressed="false">Library</button>
+  </nav>
+</header>
+
+<p id="status" role="status">Opening the halls…</p>
+<p id="help">Drag to look. Tap the doors to go in, the floor to walk, or an artwork to read its story. Arrow keys work too.</p>
+
+<p id="cam" role="status" hidden></p>
+<div id="aim" aria-hidden="true" hidden></div>
+<button id="enter" hidden>Enter the library</button>
+
+<aside id="story" aria-labelledby="s-title" hidden>
+  <button id="s-close" aria-label="Close story">Close</button>
+  <div id="s-body" tabindex="-1"></div>
+</aside>
+
+<footer id="bar">
+  <button id="prev">Previous</button>
+  <div id="halls" aria-label="Halls"></div>
+  <button id="next">Next artwork</button>
+</footer>
+
+<main id="library" hidden>
+  <div class="wrap">
+    <h2 id="l-every">Every artwork, hall by hall</h2>
+    <p data-t="sub">75 works across ten halls. Open one to read its history, then see it on the wall.</p>
+    <div id="filters">
+      <label id="l-q" for="q">Search</label>
+      <input id="q" type="search" placeholder="Try bronze, Krishna or Mathura" autocomplete="off">
+      <label id="l-hall" for="hall-pick">Hall</label>
+      <select id="hall-pick"><option value="">All halls</option></select>
+    </div>
+    <p id="count" role="status"></p>
+    <div id="shelves"></div>
+    <section id="about">
+      <h2 data-t="about">About the images</h2>
+      <p data-t="about1">Artwork images come from the open collections of the Cleveland Museum of Art, The Metropolitan Museum of Art and the Art Institute of Chicago, which release them for free reuse. Photos of monuments and scans of modern paintings come from Wikimedia Commons. Each photo names its photographer and links to its licence. Every story links to its source. The poem panels and folk tale pictures were made for this library.</p>
+      <p data-t="about2">In the three states halls, museum pieces were chosen only if the museum acquired them before 1970 or publishes an ownership history. That lowers the risk but does not prove how each piece left India.</p>
+      <p data-t="about3">The stories are short introductions written with AI help from museum records and general history. They have not been checked by a historian. The halls are imagined spaces inspired by each period, not copies of real buildings.</p>
+      <p data-t="about4">The menus and most hall names can be read in English and the 22 languages of the Eighth Schedule of the Indian Constitution. They were translated with AI and have not been checked by native speakers. The stories are in English.</p>
+    </section>
+  </div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
